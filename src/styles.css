@@ -1,0 +1,152 @@
+@charset "UTF-8";
+/* ============================================================
+   Reto Módulo Layout — Warner Live
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #141414;
+  color: #ffffff;
+  font-family: "Jost", Arial, Helvetica, sans-serif;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- CABECERA (siempre visible) ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 32px;
+  background-color: #141414;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo img {
+  width: auto;
+  height: 44px;
+}
+
+.platform-title {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.header-buttons div {
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.header-buttons div:hover {
+  background-color: rgba(232, 182, 76, 0.15);
+  color: #e8b64c;
+}
+
+/* ---------- CONTENIDO ---------- */
+main {
+  padding: 8px 32px 48px;
+}
+
+.section-title {
+  margin: 28px 0 10px;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  color: #e5e5e5;
+}
+
+#top-text::after {
+  content: "5";
+  font-weight: 700;
+  color: #e8b64c;
+}
+
+/* ---------- FILA TOP (los más populares) ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-item {
+  flex: 1;
+  min-width: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: flex-grow 0.3s ease;
+}
+
+.top-item:hover {
+  flex-grow: 1.3;
+}
+
+/* ---------- FILAS DE CATEGORÍAS ---------- */
+.first,
+.second {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.item {
+  flex: 1;
+  min-width: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: flex-grow 0.3s ease;
+}
+
+.item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.item:hover {
+  flex-grow: 1.3;
+}
+
+/* ============================================================
+   Diseño para móvil (hasta 1280px)
+   ============================================================ */
+@media (max-width: 1279px) {
+  .top {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  }
+  .top-item:nth-child(4),
+  .top-item:nth-child(5) {
+    display: none;
+  }
+  #top-text::after {
+    content: "3";
+  }
+  .first,
+  .second {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}/*# sourceMappingURL=styles.css.map */
